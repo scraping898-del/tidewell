@@ -1,0 +1,21 @@
+name: budget
+on:
+  pull_request:
+    branches: [main]
+permissions: 
+  contents: read
+  pull-requests: write
+jobs:
+  weigh:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: measure
+        continue-on-error: true
+        run: python3 scripts/weight.py
+      - name: Comment on the pull request
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file report.md --edit-last --create-if-none
+      - if: steps.measure.outcome == 'failure'
+        run: exit 1
