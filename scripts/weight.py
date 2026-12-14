@@ -19,7 +19,7 @@ if total > limit_total:
   problems.append(f"the site is {total:.0f} KB in total, over the {limit_total} KB limit")
 with open("report.md", "w") as f:
   f.write("### Page weight report\n\n")
-  f.write("| Image | Size |Status |\n|---|---|---|\n")
+  f.write("| Image | Size | Status |\n|---|---|---|\n")
   for path, kb, over in sorted(rows, key=lambda r: -r[1]):
     f.write(f"| {path} | {kb:.0f} KB | {'OVER' if over else 'ok'} |\n")
   f.write(f"\nTotal: {total:.0f} KB of {limit_total} KB\n")
